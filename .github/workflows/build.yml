@@ -1,4 +1,4 @@
-name: Build Richard website
+name: Build and verify Richard website
 on:
   push:
     branches: [main]
@@ -18,3 +18,20 @@ jobs:
         run: npm ci
       - name: Compile static website
         run: npm run build
+      - name: Verify published homepage and valuation page
+        shell: bash
+        run: |
+          set -e
+          for i in $(seq 1 24); do
+            if curl --fail --location --silent --show-error --max-time 12 https://richard-barat.pages.dev/ -o /tmp/home.html \
+                && curl --fail --location --silent --show-error --max-time 12 https://richard-barat.pages.dev/nacenit-nemovitost -o /tmp/valuation.html \
+                && grep -q 'Richard Barát' /tmp/home.html \
+                && grep -q 'odhad' /tmp/valuation.html; then
+              echo "Both pages are reachable and include expected content."
+              exit 0
+            fi
+            echo "Waiting for Cloudflare Pages deployment, attempt $i/24"
+            sleep 10
+          done
+          echo "Cloudflare Pages did not serve both expected pages."
+          exit 1
