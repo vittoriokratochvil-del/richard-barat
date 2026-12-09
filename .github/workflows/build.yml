@@ -28,6 +28,13 @@ jobs:
                 && grep -q 'Richard Barát' /tmp/home.html \
                 && grep -q 'odhad' /tmp/valuation.html; then
               echo "Both pages are reachable and include expected content."
+          code=$(curl --silent --show-error --location --max-time 20 -o /tmp/api-response.json -w '%{http_code}' -H 'content-type: application/json' -X POST -d '{}' https://richard-barat.pages.dev/api/valuation)
+          if [ "$code" != "400" ] || ! grep -q 'error' /tmp/api-response.json; then
+            echo "Valuation API did not reject invalid input as expected: HTTP $code"
+            cat /tmp/api-response.json
+            exit 1
+          fi
+          echo "Valuation API is deployed and rejects invalid requests correctly."
               exit 0
             fi
             echo "Waiting for Cloudflare Pages deployment, attempt $i/24"
