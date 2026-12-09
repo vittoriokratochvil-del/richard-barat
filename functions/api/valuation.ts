@@ -9,6 +9,7 @@ type Valuation={
 }
 const allowedTypes=['Byt','Rodinný dům','Pozemek','Chata / chalupa','Komerční nemovitost']
 const allowedCondition=['Novostavba','Po rekonstrukci','Velmi dobrý','Dobrý / udržovaný','K rekonstrukci','Nevím']
+const allowedLandConditions=['Sítě na pozemku','Sítě na hranici pozemku','Bez dostupných sítí','Nevím']
 const allowedTime=['Co nejdříve','Do 3 měsíců','Do 6 měsíců','Zatím pouze zjišťuji cenu']
 const str=(v:unknown,n=300)=>typeof v==='string'?v.trim().slice(0,n):''
 const digits=(v:string)=>v.replace(/\D/g,'')
@@ -35,7 +36,7 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   turnstileToken:str(raw.turnstileToken,2500)
  }
  if(b.website)return respond({ok:true}) // Trapped spam bots; never deliver.
- if(!allowedTypes.includes(b.type)||!b.detail||b.location.length<3||!Number.isFinite(Number(b.area))||Number(b.area)<=0||Number(b.area)>1_000_000||(!allowedCondition.includes(b.condition))||!b.ownership||!allowedTime.includes(b.timeframe))return respond({error:'Vyplňte prosím povinné údaje o nemovitosti.'},400)
+ if(!allowedTypes.includes(b.type)||!b.detail||b.location.length<3||!Number.isFinite(Number(b.area))||Number(b.area)<=0||Number(b.area)>1_000_000||(!(b.type==='Pozemek'?allowedLandConditions:allowedCondition).includes(b.condition))||!b.ownership||!allowedTime.includes(b.timeframe))return respond({error:'Vyplňte prosím povinné údaje o nemovitosti.'},400)
  if(b.name.length<2||digits(b.phone).length<9||digits(b.phone).length>15||!b.consent||(b.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)))return respond({error:'Zkontrolujte své kontaktní údaje.'},400)
  if(b.landArea&&(Number(b.landArea)<=0||Number(b.landArea)>1_000_000))return respond({error:'Zkontrolujte výměru pozemku.'},400)
  // If Turnstile is configured, a valid challenge must be supplied.
