@@ -10,7 +10,8 @@ export default defineConfig({
     tsconfigPaths({ projects: ['./tsconfig.json'] }),
     tailwindcss(),
     tanstackStart({ prerender: { enabled: true, autoSubfolderIndex: true, autoStaticPathsDiscovery: true, crawlLinks: true, failOnError: true } }),
-    nitro(),
+    // Use Node during prerendering. Pages serves only the generated .output/public files.
+    nitro({ preset: 'node-server' }),
     viteReact(),
   ],
 })
