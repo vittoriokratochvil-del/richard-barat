@@ -1,103 +1,60 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import siteMetadata from '../metadata.json'
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Home, KeyRound, MapPin, Menu, Phone, Mail, ShieldCheck, X } from 'lucide-react'
+import metadata from '../metadata.json'
 import { canonicalUrl } from '../lib/canonical-url'
 
-const house = 'https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/2tS9dVH7CISjE-A-RJpJK/generated-mjfW7G_H.png'
-const apartment = 'https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/lKqs-4oBEpWzj1UzLENjQ/generated-Gjfd6Txd.png'
-const garden = 'https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/oa7yBR6tKPcRKsgy4T-Tf/generated-jiL-cxzo.png'
-const phone = 'tel:+420734237199'
-const email = 'mailto:richard.barat@century21.cz'
+const house='https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/2tS9dVH7CISjE-A-RJpJK/generated-mjfW7G_H.png'
+const apartment='https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/lKqs-4oBEpWzj1UzLENjQ/generated-Gjfd6Txd.png'
+const garden='https://assets.macaly-user-data.dev/dacbugrox12l5bbuzy32w192/jzm67ave0v9k1qx35vxao8gg/oa7yBR6tKPcRKsgy4T-Tf/generated-jiL-cxzo.png'
+const portrait='/richard-portrait.svg'
+const phone='tel:+420734237199'
+const email='mailto:richard.barat@century21.cz'
+const listings='https://www.sreality.cz/adresar/century-21-all-inclusive-brno-bystrc/8285/makleri/328099'
 
-const Arrow = ({ className = '' }: { className?: string }) => <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-
-export const Route = createFileRoute('/')({
-  head: () => {
-    const meta = siteMetadata['/']
-    const canonical = canonicalUrl('/')
-    return { meta: [{ title: meta.title }, { name: 'description', content: meta.description }], links: canonical ? [{ rel: 'canonical', href: canonical }] : [] }
-  },
-  component: HomePage,
+export const Route=createFileRoute('/')({
+ head:()=>{
+  const meta=metadata['/']; const canonical=canonicalUrl('/')
+  return {meta:[{title:meta.title},{name:'description',content:meta.description},{property:'og:title',content:meta.title},{property:'og:description',content:meta.description},{property:'og:type',content:'website'}],links:canonical?[{rel:'canonical',href:canonical}]:[]}
+ },
+ component:HomePage
 })
 
-function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const nav = [
-    { href: '#sluzby', label: 'Služby' },
-    { href: '#pristup', label: 'Můj přístup' },
-    { href: '#nabidka', label: 'Nemovitosti' },
-    { href: '#kontakt', label: 'Kontakt' },
-  ]
-  return <div className="richard-site">
-    <header className="rb-header">
-      <div className="rb-shell rb-header-row">
-        <a className="rb-brand" href="/" aria-label="Richard Barát, úvodní stránka"><span className="rb-brand-name">Richard <strong>Barát</strong></span><span className="rb-brand-sub">REALITNÍ MAKLÉŘ <i/> CENTURY 21</span></a>
-        <nav className={`rb-nav ${menuOpen ? 'rb-nav-open' : ''}`} aria-label="Hlavní navigace">
-          {nav.map(item => <a key={item.href} onClick={() => setMenuOpen(false)} href={item.href}>{item.label}</a>)}
-          <Link onClick={() => setMenuOpen(false)} to="/nacenit-nemovitost" className="rb-mobile-cta">Odhad zdarma</Link>
-        </nav>
-        <Link to="/nacenit-nemovitost" className="rb-header-cta">Odhad ceny zdarma <Arrow /></Link>
-        <button type="button" className="rb-menu-button" aria-label={menuOpen ? 'Zavřít menu' : 'Otevřít menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>{menuOpen ? '✕' : '☰'}</button>
-      </div>
-    </header>
-
-    <main>
-      <section className="rb-hero">
-        <div className="rb-hero-glow" aria-hidden="true"/>
-        <div className="rb-shell rb-hero-grid">
-          <div className="rb-hero-copy">
-            <div className="rb-eyebrow"><span className="rb-eyebrow-line"/> CENTURY 21 ALL INCLUSIVE <span className="rb-eyebrow-dot"/> BRNO A OKOLÍ</div>
-            <h1>Váš domov.<br/><em>Moje starost.</em><br/>Dobrý výsledek.</h1>
-            <p className="rb-hero-lead">Za každou nemovitostí je příběh. Pomohu vám otevřít jeho další kapitolu — s jasným plánem, osobním přístupem a důrazem na správnou cenu.</p>
-            <div className="rb-actions"><Link className="rb-button rb-button-dark" to="/nacenit-nemovitost">Zjistit cenu nemovitosti <Arrow/></Link><a href="#pristup" className="rb-button rb-button-outline">Poznat můj přístup</a></div>
-            <div className="rb-hero-line"><span className="rb-mini-mark">21</span><span>Osobně. Férově. S oporou silné značky.</span></div>
-          </div>
-          <div className="rb-hero-visual">
-            <img src={house} alt="Moderní rodinný dům se zahradou – ilustrační fotografie" className="rb-hero-house" />
-            <div className="rb-hero-panel"><span>REALITY S LIDSKÝM PŘÍSTUPEM</span><strong>Richard Barát</strong><span>realitní makléř · Brno</span></div>
-            <span className="rb-orbit rb-orbit-one" aria-hidden="true"/>
-            <span className="rb-orbit rb-orbit-two" aria-hidden="true"/>
-          </div>
-        </div>
-        <div className="rb-shell rb-hero-bottom"><span>PRODEJ &nbsp; / &nbsp; PRONÁJEM &nbsp; / &nbsp; ODHAD CENY</span><span>01 / RICHARD BARÁT</span></div>
-      </section>
-
-      <section id="sluzby" className="rb-section rb-shell rb-services">
-        <div className="rb-section-heading"><span className="rb-kicker">CO PRO VÁS MOHU UDĚLAT</span><h2>Každá nemovitost si<br/>zaslouží <em>správný přístup.</em></h2></div>
-        <div className="rb-service-grid">
-          {[
-            { number:'01', title:'Prodej nemovitosti', text:'Od první konzultace po předání klíčů. Pomohu nastavit prodejní strategii a provést vás celým procesem.', href:'#kontakt' },
-            { number:'02', title:'Odhad ceny zdarma', text:'Zjistěte orientační tržní hodnotu své nemovitosti. Bez poplatků a bez závazku.', href:'/nacenit-nemovitost' },
-            { number:'03', title:'Pronájem nemovitosti', text:'Pomoc s prezentací, výběrem vhodných zájemců a bezpečným nastavením pronájmu.', href:'#kontakt' },
-          ].map(s => <a className="rb-service-card" key={s.number} href={s.href}><span className="rb-service-index">{s.number} / SLUŽBA</span><span className="rb-service-icon" aria-hidden="true"><Arrow /></span><h3>{s.title}</h3><p>{s.text}</p><span className="rb-service-more">Zjistit více <Arrow /></span></a>)}
-        </div>
-      </section>
-
-      <section id="pristup" className="rb-story">
-        <div className="rb-shell rb-story-grid">
-          <div className="rb-story-photo"><img src={apartment} loading="lazy" alt="Elegantní světlý interiér nemovitosti – ilustrační fotografie"/><div className="rb-story-photo-caption">Každý detail může rozhodnout.</div></div>
-          <div className="rb-story-copy"><span className="rb-kicker">VÍCE NEŽ JEN INZERÁT</span><h2>Nemovitosti jsou o lidech. <em>A o důvěře.</em></h2><p>Věřím, že dobrý obchod začíná nasloucháním. Chci znát vaše představy, rozumět vaší situaci a najít cestu, která pro vás dává smysl.</p><p>Ve spolupráci se sítí CENTURY 21 All Inclusive mám za sebou zázemí pro profesionální realitní servis. Vy máte po celou dobu jednoho konkrétního člověka, na kterého se můžete obrátit.</p><div className="rb-signature">Richard Barát <span>REALITNÍ MAKLÉŘ</span></div><a className="rb-text-link" href="#kontakt">Pojďme se poznat <Arrow/></a></div>
-        </div>
-      </section>
-
-      <section id="nabidka" className="rb-section rb-shell rb-offers">
-        <div className="rb-heading-row"><div><span className="rb-kicker">NEMOVITOSTI & REALIZACE</span><h2>Prostory pro <em>nové příběhy.</em></h2></div><span className="rb-heading-note">Aktuální informace najdete v oficiální nabídce CENTURY 21.</span></div>
-        <div className="rb-offer-grid">
-          <a href="https://www.century21.cz/makleri" target="_blank" rel="noopener noreferrer" className="rb-offer-card"><img src={garden} alt="Rodinný dům – ilustrační fotografie nabídky" loading="lazy"/><span className="rb-offer-overlay"/><div><span>01 / AKTUÁLNÍ NABÍDKA</span><h3>Nemovitosti<br/>v nabídce</h3><b>Prohlédnout nabídku <Arrow/></b></div></a>
-          <a href="https://www.century21.cz/makleri" target="_blank" rel="noopener noreferrer" className="rb-offer-card rb-offer-second"><img src={apartment} alt="Moderní byt – ilustrační fotografie" loading="lazy"/><span className="rb-offer-overlay"/><div><span>02 / REALIZOVANÉ OBCHODY</span><h3>Prodané a pronajaté<br/>nemovitosti</h3><b>Prohlédnout realizace <Arrow/></b></div></a>
-        </div>
-        <p className="rb-offer-note">Odkazy prozatím vedou do veřejného katalogu CENTURY 21. Přímé odkazy na Richardův profil a realizace doplníme po ověření.</p>
-      </section>
-
-      <section className="rb-valuation-band">
-        <div className="rb-shell rb-valuation-grid"><div><span className="rb-kicker">PRVNÍ KROK JE NEZÁVAZNÝ</span><h2>Víte, kolik má vaše<br/><em>nemovitost hodnotu?</em></h2><p>Odhad ceny zdarma je ideální začátek. Vyplňte krátký dotazník a získáte podklad pro další rozhodování.</p></div><Link to="/nacenit-nemovitost" className="rb-button rb-button-gold">Chci odhad ceny zdarma <Arrow/></Link></div>
-      </section>
-
-      <section id="kontakt" className="rb-section rb-shell rb-contact">
-        <div><span className="rb-kicker">POJĎME SPOLU MLUVIT</span><h2>Každý dobrý prodej<br/>začíná <em>rozhovorem.</em></h2><p>Napište mi nebo zavolejte. Rád si poslechnu, co právě řešíte.</p></div>
-        <div className="rb-contact-box"><span>RICHARD BARÁT</span><a href={phone} className="rb-contact-phone">+420 734 237 199</a><a href={email} className="rb-contact-mail">richard.barat@century21.cz</a><a href={email} className="rb-button rb-button-dark">Napsat e-mail <Arrow/></a><p>CENTURY 21 All Inclusive<br/>náměstí 28. dubna 1069/2, Brno-Bystrc<br/>IČO: 19430850</p></div>
-      </section>
-    </main>
-    <footer className="rb-footer"><div className="rb-shell rb-footer-row"><div><strong>Richard Barát</strong><span>CENTURY 21 ALL INCLUSIVE</span></div><div>© {new Date().getFullYear()} Richard Barát · Všechna práva vyhrazena.</div><a href={email}>Kontaktovat <Arrow/></a></div></footer>
-  </div>
+const services=[
+ {number:'01',icon:Home,title:'Chci prodat',text:'Správná cena, profesionální příprava a promyšlený postup od nabídky až po předání klíčů.',photo:house,cta:'Jak probíhá prodej',href:'#postup'},
+ {number:'02',icon:MapPin,title:'Chci znát cenu',text:'Nezávazný individuální odhad podle lokality, stavu a aktuální situace na trhu. Zcela zdarma.',photo:apartment,cta:'Získat odhad zdarma',href:'/nacenit-nemovitost'},
+ {number:'03',icon:KeyRound,title:'Chci pronajmout',text:'Pomoc s přípravou nabídky, prohlídkami a výběrem vhodného zájemce.',photo:garden,cta:'Domluvit konzultaci',href:'#kontakt'}
+]
+const steps=[
+ {n:'01',title:'Nejdřív si porozumíme',text:'Probereme vaši situaci, cíle, nemovitost i očekávání. Bez tlaku a složitých slibů.'},
+ {n:'02',title:'Nastavíme správnou cenu',text:'Při odhadu vycházím z lokality, stavu a srovnatelných nemovitostí. Nabídkovou strategii společně odsouhlasíme.'},
+ {n:'03',title:'Připravíme prezentaci',text:'Rozhodneme o vhodných fotografiích, popisu, způsobu inzerce a propagaci podle konkrétní nemovitosti.'},
+ {n:'04',title:'Od zájemců až ke klíčům',text:'Prohlídky, komunikace a koordinace dalšího postupu až do dokončení obchodu.'},
+]
+function Brand(){return <Link to="/" className="rich-brand" aria-label="Richard Barát – úvod"><span>Richard <strong>Barát</strong><span className="rich-brand-point">.</span></span><small>REALITNÍ MAKLÉŘ · CENTURY 21</small></Link>}
+function PageLink({href,children,className=''}:{href:string,children:React.ReactNode,className?:string}){
+ if(href.startsWith('/'))return <Link to={href as '/nacenit-nemovitost'} className={className}>{children}</Link>
+ return <a href={href} className={className}>{children}</a>
 }
+function Header(){
+ const [open,setOpen]=useState(false)
+ const nav=[['Služby','#sluzby'],['Jak pracuji','#postup'],['O mně','#o-mne'],['Nemovitosti','#nabidka'],['Kontakt','#kontakt']]
+ return <header className="rich-header">
+ <div className="rich-top"><div className="rich-wrap rich-top-inner"><span>CENTURY 21 ALL INCLUSIVE · BRNO</span><div><a href={phone}><Phone size={13}/> +420 734 237 199</a><a href={email}><Mail size={13}/> richard.barat@century21.cz</a></div></div></div>
+ <div className="rich-wrap rich-nav-line"><Brand/><nav className="rich-desktop-nav" aria-label="Hlavní navigace">{nav.map(([title,url])=><a key={url} href={url}>{title}</a>)}</nav><Link className="rich-btn rich-btn-gold rich-nav-cta" to="/nacenit-nemovitost">Odhad zdarma <ArrowRight size={17}/></Link>
+ <button className="rich-hamburger" aria-label={open?'Zavřít navigaci':'Otevřít navigaci'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={25}/>:<Menu size={25}/>}</button></div>
+ {open&&<nav className="rich-mobile-nav" aria-label="Mobilní navigace">{nav.map(([title,url])=><a href={url} onClick={()=>setOpen(false)} key={url}>{title}</a>)}<Link to="/nacenit-nemovitost" onClick={()=>setOpen(false)}>Odhad ceny zdarma <ArrowRight size={18}/></Link></nav>}
+ </header>
+}
+function Footer(){return <footer className="rich-footer"><div className="rich-wrap"><div className="rich-footer-cta"><div><p className="rich-eyebrow">JSEM TU PRO VÁS</p><h2>Plánujete změnu?<br/><span>Začněme rozhovorem.</span></h2></div><a className="rich-btn rich-btn-gold" href={phone}>Zavolat Richardovi <ArrowRight size={18}/></a></div><div className="rich-footer-grid"><div><h3>Richard Barát<span>.</span></h3><p>Realitní makléř · CENTURY 21 All Inclusive</p><p>Osobní přístup při prodeji, pronájmu a nacenění nemovitosti.</p></div><div><strong>Rychlé odkazy</strong><a href="#sluzby">Služby</a><a href="#postup">Jak probíhá prodej</a><Link to="/nacenit-nemovitost">Odhad zdarma</Link><a href="#nabidka">Nemovitosti</a></div><div><strong>Kontakt</strong><a href={phone}>+420 734 237 199</a><a href={email}>richard.barat@century21.cz</a><p>náměstí 28. dubna 1069/2<br/>635 00 Brno-Bystrc<br/>IČO 19430850</p></div></div><div className="rich-footer-bottom">© {new Date().getFullYear()} Richard Barát <span>Osobní web realitního makléře · CENTURY 21 All Inclusive</span></div></div></footer>}
+function HomePage(){return <div className="richard-site"><Header/><main>
+ <section className="rich-hero"><div className="rich-wrap rich-hero-layout"><div className="rich-hero-text"><p className="rich-eyebrow rich-eyebrow-line">REALITY S OSOBNÍM PŘÍSTUPEM</p><h1>Prodávat nemovitost?<br/><span>Rozhoduje správný přístup.</span></h1><p className="rich-lead">Dobrý prodej nezačíná inzerátem. Začíná pochopením vaší situace, správným naceněním a plánem, který dává smysl.</p><div className="rich-hero-buttons"><Link className="rich-btn rich-btn-gold" to="/nacenit-nemovitost">Nacenit nemovitost zdarma <ArrowRight size={19}/></Link><a className="rich-btn rich-btn-outline" href="#kontakt">Nezávazně se spojit <ArrowUpRight size={17}/></a></div><div className="rich-hero-trust"><span><Check size={16}/> Zdarma a nezávazně</span><span><Check size={16}/> Osobní komunikace</span><span><Check size={16}/> Zázemí CENTURY 21</span></div></div>
+ <div className="rich-hero-person"><div className="rich-hero-circle" aria-hidden="true"/><img src={portrait} alt="Richard Barát, realitní makléř CENTURY 21" width="600" height="850" className="rich-hero-portrait"/><div className="rich-person-label"><b>Richard Barát</b><span>Realitní makléř · Brno</span></div></div></div></section>
+ <div className="rich-proof-strip"><div className="rich-wrap"><div><ShieldCheck size={23}/><span>Realitní služby s oporou <strong>CENTURY 21</strong></span></div><div><MapPin size={23}/><span><strong>Brno a okolí</strong> · možnost spolupráce i jinde</span></div><div><Phone size={23}/><span><strong>Přímý kontakt</strong> na konkrétního makléře</span></div></div></div>
+ <section id="sluzby" className="rich-section rich-wrap"><div className="rich-heading"><p className="rich-eyebrow">S ČÍM VÁM MOHU POMOCI</p><h2>Každá nemovitost má svůj příběh.<br/><span>Najděme správný další krok.</span></h2></div><div className="rich-service-grid">{services.map(s=><PageLink key={s.number} href={s.href} className="rich-service-card"><div className="rich-service-image"><img src={s.photo} alt={s.title+' – ilustrační fotografie'} loading="lazy"/><span>{s.number}</span></div><div className="rich-service-content"><s.icon size={22} strokeWidth={1.6}/><h3>{s.title}</h3><p>{s.text}</p><div>{s.cta} <ArrowRight size={18}/></div></div></PageLink>)}</div></section>
+ <section id="postup" className="rich-process"><div className="rich-wrap rich-process-grid"><div className="rich-process-copy"><p className="rich-eyebrow">PRODEJ KROK ZA KROKEM</p><h2>Inzerát je začátek.<br/><span>Rozhoduje to, co přijde potom.</span></h2><p>Prodej nemovitosti je důležité rozhodnutí. Proto je lepší mít jasný plán, vědět, co se právě děje, a mít se na koho obrátit.</p><Link className="rich-btn rich-btn-dark" to="/nacenit-nemovitost">Začněte odhadem ceny <ArrowRight size={18}/></Link></div><div className="rich-steps">{steps.map(step=><div className="rich-step" key={step.n}><span>{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><ArrowUpRight size={20}/></div>)}</div></div></section>
+ <section className="rich-valuation"><div className="rich-wrap rich-valuation-layout"><div className="rich-valuation-photo"><img src={apartment} alt="Světlý interiér nemovitosti – ilustrační fotografie" loading="lazy"/><div className="rich-photo-tag">NEZÁVAZNĚ A ZDARMA</div></div><div><p className="rich-eyebrow">ZAČNĚTE SPRÁVNOU CENOU</p><h2>Kolik má vaše nemovitost <span>skutečně hodnotu?</span></h2><p>Vyplňte krátký dotazník. Získám informace o typu nemovitosti, lokalitě, výměře a stavu a následně s vámi proberu individuální odhad.</p><ul><li><Check size={17}/> Není to automatická kalkulačka</li><li><Check size={17}/> Nezávazně a bez poplatku</li><li><Check size={17}/> Byt, dům, pozemek i rekreační objekt</li></ul><Link className="rich-btn rich-btn-gold" to="/nacenit-nemovitost">Chci odhad zdarma <ArrowRight size={18}/></Link></div></div></section>
+ <section id="o-mne" className="rich-section rich-about rich-wrap"><div className="rich-about-visual"><div className="rich-about-photo"><img src={portrait} alt="Richard Barát" loading="lazy"/></div><span className="rich-about-side-label">RICHARD BARÁT · CENTURY 21</span></div><div className="rich-about-copy"><p className="rich-eyebrow">PÁR SLOV O MNĚ</p><h2>V realitách jde o domovy.<br/><span>A hlavně o lidi.</span></h2><p>Jmenuji se Richard Barát a působím jako realitní makléř v CENTURY 21 All Inclusive v Brně.</p><p>Ke každé nemovitosti i každému klientovi chci přistupovat individuálně. Nejdřív mě zajímá, co opravdu potřebujete. Teprve potom dává smysl hledat správné řešení.</p><p>Když právě neřeším nemovitosti, rád se věnuji rybaření. I tam je důležitá trpělivost, příprava a schopnost správně vyhodnotit situaci.</p><a href={phone} className="rich-text-link">Pojďme se poznat <ArrowRight size={19}/></a></div></section>
+ <section id="nabidka" className="rich-section rich-offers"><div className="rich-wrap"><div className="rich-heading rich-heading-spread"><div><p className="rich-eyebrow">NEMOVITOSTI</p><h2>Aktuálně v nabídce<span>.</span></h2></div><p>Aktuální nemovitosti najdete na mém veřejném profilu realitního makléře.</p></div><a href={listings} target="_blank" rel="noopener noreferrer" className="rich-listing-banner"><img src={garden} alt="Ilustrační fotografie rodinného domu, nejde o konkrétní nabídku" loading="lazy"/><div className="rich-listing-overlay"><span>PROHLÉDNOUT AKTUÁLNÍ NEMOVITOSTI</span><h3>Najděte místo pro svůj další příběh.</h3><span className="rich-listing-link">Přejít na nabídku <ArrowUpRight size={21}/></span></div></a><p className="rich-small-note">Fotografie je ilustrační; odkaz vede na Richardův profil na Sreality.cz.</p></div></section>
+ <section id="kontakt" className="rich-section rich-contact rich-wrap"><div><p className="rich-eyebrow">POJĎME SPOLU MLUVIT</p><h2>Máte otázku?<br/><span>Rád si ji vyslechnu.</span></h2><p>Zvažujete prodej nebo pronájem? Nebo vás jen zajímá aktuální cena nemovitosti? Ozvěte se mi.</p><div className="rich-contact-links"><a href={phone}><Phone size={21}/><span><small>ZAVOLEJTE MI</small>+420 734 237 199</span></a><a href={email}><Mail size={21}/><span><small>NAPIŠTE MI</small>richard.barat@century21.cz</span></a></div></div><div className="rich-contact-card"><p className="rich-eyebrow">ZAČNĚTE BEZ ZÁVAZKŮ</p><h3>Nejdřív si řekneme, co potřebujete.</h3><p>Pro nacenění využijte krátký dotazník. Pro jiné otázky mi zavolejte nebo napište.</p><Link to="/nacenit-nemovitost" className="rich-btn rich-btn-gold">Odhad ceny nemovitosti <ArrowRight size={18}/></Link><a className="rich-text-link" href={email}>Napsat e-mail <ArrowRight size={18}/></a><div className="rich-office">CENTURY 21 All Inclusive<br/>náměstí 28. dubna 1069/2, Brno-Bystrc</div></div></section>
+ </main><Footer/></div>}
