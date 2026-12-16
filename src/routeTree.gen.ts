@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NacenitNemovitostRouteImport } from './routes/nacenit-nemovitost'
+import { Route as OchranaOsobnichUdajuRouteImport } from './routes/ochrana-osobnich-udaju'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const NacenitNemovitostRoute = NacenitNemovitostRouteImport.update({
   path: '/nacenit-nemovitost',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OchranaOsobnichUdajuRoute = OchranaOsobnichUdajuRouteImport.update({
+  id: '/ochrana-osobnich-udaju',
+  path: '/ochrana-osobnich-udaju',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/nacenit-nemovitost': typeof NacenitNemovitostRoute
+  '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/nacenit-nemovitost': typeof NacenitNemovitostRoute
+  '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/nacenit-nemovitost': typeof NacenitNemovitostRoute
+  '/ochrana-osobnich-udaju': typeof OchranaOsobnichUdajuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/nacenit-nemovitost'
+  fullPaths: '/' | '/nacenit-nemovitost' | '/ochrana-osobnich-udaju'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nacenit-nemovitost'
-  id: '__root__' | '/' | '/nacenit-nemovitost'
+  to: '/' | '/nacenit-nemovitost' | '/ochrana-osobnich-udaju'
+  id: '__root__' | '/' | '/nacenit-nemovitost' | '/ochrana-osobnich-udaju'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   NacenitNemovitostRoute: typeof NacenitNemovitostRoute
+  OchranaOsobnichUdajuRoute: typeof OchranaOsobnichUdajuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NacenitNemovitostRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ochrana-osobnich-udaju': {
+      id: '/ochrana-osobnich-udaju'
+      path: '/ochrana-osobnich-udaju'
+      fullPath: '/ochrana-osobnich-udaju'
+      preLoaderRoute: typeof OchranaOsobnichUdajuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   NacenitNemovitostRoute: NacenitNemovitostRoute,
+  OchranaOsobnichUdajuRoute: OchranaOsobnichUdajuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
